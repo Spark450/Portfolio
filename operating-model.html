@@ -13,6 +13,7 @@
   <nav aria-label="Main">
     <ul>
       <li><a href="operating-model.html" aria-current="page">Operating model</a></li>
+      <li><a href="ai-readable.html">AI-readable system</a></li>
       <li><a href="theming.html">Theming</a></li>
       <li><a href="ai-prototyping.html">AI prototyping</a></li>
       <li><a href="leading.html">How I lead</a></li>
@@ -28,7 +29,7 @@
 
   <dl class="facts">
     <div><dt>Role</dt><dd>Product owner</dd></div>
-    <div><dt>Team</dt><dd>7 to 10 developers, designers, QA and a digital architect</dd></div>
+    <div><dt>Team</dt><dd>About 10: developers, designers, QA and a digital architect</dd></div>
     <div><dt>Years</dt><dd>Sep 2021 to Jul 2026</dd></div>
     <div><dt>Reach</dt><dd>80+ product teams, 13 ministries</dd></div>
   </dl>
@@ -37,20 +38,20 @@
     <p>I designed the processes on this page and ran them with the team. Developers on the team built the components and packages.</p>
 
     <h2>Deciding what to build</h2>
-    <p>I designed a scoring rubric for every new issue in the backlog. Bugs, features and tech debt each had their own 0 to 3 scale for impact. Every issue was also scored 0 to 3 on reach, urgency and risk. Size adjusted the total, from +2 for tiny work to &minus;2 for very large work, and each extra team reporting the same issue added a point, up to +2.</p>
-    <p>The total put each issue in one of four bands. Partner teams could see why one request came before theirs, and small fixes didn't get stuck behind big ones.</p>
+    <p>I designed a scoring rubric for every new issue in the backlog. Bugs, features and tech debt each had their own 0 to 3 scale for impact. Every issue was also scored 0 to 3 on reach, urgency and risk. Size adjusted the total, from +2 for tiny work to &minus;2 for very large work. When two teams reported the same issue it gained a point, and three or more teams added two.</p>
+    <p>The total put each issue in one of four bands. Partner teams could see why one request came before theirs, and small, valuable fixes didn't get stuck behind big ones. The framework started in February 2024 and went through 10 versions by May 2026.</p>
   </div>
 
   <figure class="wide">
     <div class="score" role="group" aria-label="How an issue was scored">
       <div class="score-terms">
-        <div class="term"><b>Impact</b><span>0 to 3</span><small>Scale depends on bug, feature or tech debt</small></div>
+        <div class="term"><b>Impact</b><span>0 to 3</span><small>Separate scales for bugs, features and tech debt</small></div>
         <div class="op" aria-hidden="true">+</div>
         <div class="term"><b>Reach</b><span>0 to 3</span><small>How widely the component is used</small></div>
         <div class="op" aria-hidden="true">+</div>
-        <div class="term"><b>Urgency</b><span>0 to 3</span><small>Is there a workaround?</small></div>
+        <div class="term"><b>Urgency</b><span>0 to 3</span><small>Whether teams have a workaround</small></div>
         <div class="op" aria-hidden="true">+</div>
-        <div class="term"><b>Risk</b><span>0 to 3</span><small>Shared behaviour, accessibility, releases</small></div>
+        <div class="term"><b>Risk</b><span>0 to 3</span><small>Shared behaviour, accessibility, consistency across frameworks</small></div>
         <div class="op" aria-hidden="true">+</div>
         <div class="term"><b>Size</b><span>&minus;2 to +2</span><small>Smaller work scores higher</small></div>
         <div class="op" aria-hidden="true">+</div>
@@ -63,11 +64,11 @@
         <li class="b-low"><b>Low</b><span>1 to 3</span></li>
       </ol>
     </div>
-    <figcaption>The backlog scoring rubric. Each issue's total sets its priority band.</figcaption>
+    <figcaption>The backlog scoring rubric, redrawn from the framework. Each issue's total sets its priority band.</figcaption>
   </figure>
 
   <div class="col">
-    <p>For the updated design system, I wrote a communication plan for four groups of stakeholders. Each group got its own materials and channels, and I reported monthly to the Deputy Minister of Technology and Innovation.</p>
+    <p>For the updated design system, I wrote a communication plan for four groups of stakeholders. Each group got its own materials and channels. I was the Level 1 approver and reported monthly to the Deputy Minister of Technology and Innovation.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Group</th><th scope="col">Who</th><th scope="col">What they got</th></tr></thead>
@@ -85,30 +86,104 @@
     <h2>Letting teams contribute</h2>
     <ul class="points">
       <li>Work tagged as ready for contribution in the public GitHub backlog, with a contribution guide on design.alberta.ca and support from the core team.</li>
-      <li>A monthly recognition for top contributors. One developer outside the team made 9 contributions.</li>
-      <li>A shared bug triage model, built with a partner team, that scores each bug and sets clear ownership between the system team and the product team.</li>
-      <li>Twice-weekly drop-in hours, a structured bug form and a support channel.</li>
+      <li>A monthly recognition for top contributors.</li>
+      <li>A shared bug triage model, built with a partner team. It scores each bug on functional impact, visual impact, whether there's a workaround, regression and accessibility, and sets clear ownership between the system team and the product team.</li>
+      <li>Twice-weekly drop-in hours, a structured bug form and a support channel that grew to 451 members.</li>
     </ul>
+    <p>The contribution process is <a href="https://design.alberta.ca/get-started/contribute">public on design.alberta.ca</a>. A proposal has to be useful, with evidence that it supports several teams, and unique, with no duplicate of an existing component, before it's considered.</p>
 
     <h2>Shipping versions and moving teams forward</h2>
-    <p>We shipped 67 production releases of the web component library from November 2022, about one every 20 days, alongside React, Angular and design token packages.</p>
-    <p>Before the major version update in April 2026, I ran an early adopter program with 7 teams across Justice, Child Care, Education and Housing. Their feedback reshaped the documentation and migration guidance before release. It also showed that page-by-page migration wasn't possible because of how tokens and styles were structured, so we changed the support plan before launch rather than after.</p>
-    <p>I wrote the migration strategy: three pathways for teams at different readiness levels, named accountabilities for each role, a decision flow and a tracking workbook. Launch was a four-week rollout that trained designers first, then developers.</p>
+    <p>We shipped 67 production releases of the web component library from November 2022 to July 2026, about one every 20 days, alongside React, Angular and design token packages.</p>
+    <p>Before the updated design system launched in April 2026, I ran an early adopter program. Ten teams signed up and seven took part, from ministries including Justice, Education and Childcare, Child and Family Services, Transportation and Forestry. We mapped their feedback to five decision objectives before launch.</p>
+    <p>I wrote the migration strategy: pathways for teams at different readiness levels, named accountabilities for each role, a decision flow and a tracking workbook, across Angular, React and web component stacks. Launch was a four-week rollout: the launch itself, then designers, then developers, then the workspace template.</p>
   </div>
 
   <figure class="wide">
-    <div class="slot"><div><strong>Image to add: the migration decision flow</strong>How a team chose its pathway: standard, late or no migration.</div></div>
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 44 760 548" role="img" aria-labelledby="mig-title mig-desc" font-family="Atkinson, system-ui, sans-serif" font-size="13">
+        <title id="mig-title">Every team could see its path and its support window before launch</title>
+        <desc id="mig-desc">Four migration paths on one timeline: before launch in late 2025, launch to September 2026, and after September 2026. Early adopter: build on experimental components and new tokens, switch to production wrappers at launch, then on the updated system. Standard, the default: legacy system, then new design tokens and the new React or Angular major with web components moving 1.x to 2.x, non-breaking, then on the updated system. Late, a managed exception: legacy system, web component fixes through minor versions with no new fixes to legacy React or Angular, then one planned update after September 2026. No migration, a managed exception: legacy system, the same fixes until September 2026, then no further fixes, with a reason and review date on record. Every product names a migration owner and a technical lead.</desc>
+        <g fill="#17212b">
+          <text x="176" y="70" font-weight="700">Before launch</text>
+          <text x="176" y="88" font-size="11.5" fill="#4a5866">Late 2025</text>
+          <text x="372" y="70" font-weight="700">Launch to September 2026</text>
+          <text x="372" y="88" font-size="11.5" fill="#4a5866">Live April 2026</text>
+          <text x="568" y="70" font-weight="700">After September 2026</text>
+          <text x="568" y="88" font-size="11.5" fill="#4a5866">Legacy fixes end</text>
+        </g>
+        <g fill="none" stroke="#9aa6b1" stroke-width="1.25">
+          <rect x="164" y="104" width="180" height="84" rx="8"/><rect x="360" y="104" width="180" height="84" rx="8"/><rect x="556" y="104" width="180" height="84" rx="8"/>
+          <rect x="164" y="200" width="180" height="84" rx="8"/><rect x="556" y="200" width="180" height="84" rx="8"/>
+          <rect x="164" y="296" width="180" height="84" rx="8"/><rect x="360" y="296" width="180" height="84" rx="8"/><rect x="556" y="296" width="180" height="84" rx="8"/>
+          <rect x="164" y="392" width="180" height="84" rx="8"/><rect x="360" y="392" width="180" height="84" rx="8"/><rect x="556" y="392" width="180" height="84" rx="8"/>
+        </g>
+        <rect x="360" y="200" width="180" height="84" rx="8" fill="#d6e8e0" stroke="#1d6b53" stroke-width="2"/>
+        <rect x="24" y="496" width="712" height="72" rx="8" fill="#edf1f3" stroke="#9aa6b1" stroke-width="1.25"/>
+        <g fill="#17212b">
+          <text x="24" y="140" font-weight="700">Early adopter</text>
+          <text x="24" y="158" font-size="11.5" fill="#4a5866">Pilot teams</text>
+          <text x="176" y="128" font-size="11.5">Build on experimental</text>
+          <text x="176" y="144" font-size="11.5" fill="#4a5866">components and the new</text>
+          <text x="176" y="160" font-size="11.5" fill="#4a5866">design tokens</text>
+          <text x="372" y="128" font-size="11.5">Switch to production</text>
+          <text x="372" y="144" font-size="11.5" fill="#4a5866">wrappers: same look and</text>
+          <text x="372" y="160" font-size="11.5" fill="#4a5866">behaviour</text>
+          <text x="568" y="128" font-size="11.5">On the updated system</text>
+
+          <text x="24" y="236" font-weight="700">Standard</text>
+          <text x="24" y="254" font-size="11.5" fill="#4a5866">The default</text>
+          <text x="176" y="224" font-size="11.5">Legacy system</text>
+          <text x="372" y="224" font-size="11.5">New design tokens and</text>
+          <text x="372" y="240" font-size="11.5" fill="#4a5866">the new React or Angular</text>
+          <text x="372" y="256" font-size="11.5" fill="#4a5866">major. Web components</text>
+          <text x="372" y="272" font-size="11.5" fill="#4a5866">1.x to 2.x, non-breaking</text>
+          <text x="568" y="224" font-size="11.5">On the updated system</text>
+
+          <text x="24" y="332" font-weight="700">Late</text>
+          <text x="24" y="350" font-size="11.5" fill="#4a5866">Managed exception</text>
+          <text x="176" y="320" font-size="11.5">Legacy system</text>
+          <text x="372" y="320" font-size="11.5">Web component fixes</text>
+          <text x="372" y="336" font-size="11.5" fill="#4a5866">through minor versions.</text>
+          <text x="372" y="352" font-size="11.5" fill="#4a5866">No new fixes to legacy</text>
+          <text x="372" y="368" font-size="11.5" fill="#4a5866">React or Angular</text>
+          <text x="568" y="320" font-size="11.5">One planned update:</text>
+          <text x="568" y="336" font-size="11.5" fill="#4a5866">freeze, branch, update</text>
+          <text x="568" y="352" font-size="11.5" fill="#4a5866">every package, align</text>
+          <text x="568" y="368" font-size="11.5" fill="#4a5866">custom work, then test</text>
+
+          <text x="24" y="428" font-weight="700">No migration</text>
+          <text x="24" y="446" font-size="11.5" fill="#4a5866">Managed exception</text>
+          <text x="176" y="416" font-size="11.5">Legacy system</text>
+          <text x="372" y="416" font-size="11.5">Web component fixes</text>
+          <text x="372" y="432" font-size="11.5" fill="#4a5866">through minor versions.</text>
+          <text x="372" y="448" font-size="11.5" fill="#4a5866">No new fixes to legacy</text>
+          <text x="372" y="464" font-size="11.5" fill="#4a5866">React or Angular</text>
+          <text x="568" y="416" font-size="11.5">No further fixes to</text>
+          <text x="568" y="432" font-size="11.5" fill="#4a5866">legacy web components.</text>
+          <text x="568" y="448" font-size="11.5" fill="#4a5866">A reason and review</text>
+          <text x="568" y="464" font-size="11.5" fill="#4a5866">date on record</text>
+
+          <text x="40" y="520" font-weight="700">One person accountable for every product</text>
+          <text x="40" y="538" font-size="11.5">Each product names a migration owner (usually the product owner) and a technical lead,</text>
+          <text x="40" y="554" font-size="11.5" fill="#4a5866">and reports its path, owner, lead, target window and constraints to its delivery manager</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Four migration paths on one release timeline. We walked teams through this map before launch. Redrawn here without internal labels.</figcaption>
   </figure>
 
   <div class="col">
+    <p>We knew most teams couldn't move the day we launched. So the team gave each web component a temporary version setting: "1" kept the legacy look and "2" showed the updated design. Teams kept getting fixes without switching their look until they were ready, and the major release removed the setting.</p>
+    <p>Support windows were set in advance. Legacy web components got fixes until September 2026, and the legacy Angular and React wrappers got no new fixes after launch.</p>
+
     <h2>Measuring adoption instead of guessing</h2>
-    <p>Leadership set a 60% migration target with no definition behind it. I defined which projects counted, using minimum package versions and recent activity, and renegotiated what the target measured. Then we put a scanner in place across the government's GitHub organization, so adoption was reported every month instead of estimated.</p>
+    <p>Leadership set a 60% migration target with no definition behind it. I defined who counts: minimum package versions and recent activity in the repository. Then we built a scanner across the government's GitHub organization, so adoption could be reported on a schedule instead of estimated.</p>
   </div>
 
   <figure class="wide">
     <svg class="funnel" viewBox="0 0 760 300" role="img" aria-labelledby="funnel-title funnel-desc">
-      <title id="funnel-title">57% of front-end projects chose the design system</title>
-      <desc id="funnel-desc">Repository scan, June 2026. 434 repositories scanned. 266 use a front-end framework. 152 use the design system, 57 percent of those. 102 were ready to migrate. 24 had moved to the new version within 12 weeks of launch.</desc>
+      <title id="funnel-title">57% of front-end framework repositories chose the design system</title>
+      <desc id="funnel-desc">Repository scan, June 2026. 434 repositories scanned. 266 use a front-end framework. 152 use the design system, 57 percent of those. 102 were ready to migrate. 24 had moved to the updated system within three months of launch.</desc>
       <g font-family="Atkinson, system-ui, sans-serif" font-size="15">
         <text x="0" y="40" fill="#17212b">Repositories scanned</text>
         <rect x="240" y="22" width="460" height="28" rx="3" fill="#edf1f3"/>
@@ -120,32 +195,37 @@
 
         <text x="0" y="152" fill="#17212b" font-weight="700">Use the design system</text>
         <rect x="240" y="134" width="161" height="28" rx="3" fill="#1d6b53"/>
-        <text x="409" y="153" fill="#17212b" font-weight="700">152, or 57% of framework projects</text>
+        <text x="409" y="153" fill="#17212b" font-weight="700">152, or 57% of framework repositories</text>
 
         <text x="0" y="208" fill="#17212b">Ready to migrate</text>
         <rect x="240" y="190" width="108" height="28" rx="3" fill="#d6e8e0"/>
         <text x="356" y="209" fill="#17212b">102</text>
 
-        <text x="0" y="264" fill="#17212b">Moved to the new version</text>
+        <text x="0" y="264" fill="#17212b">Moved to the updated system</text>
         <rect x="240" y="246" width="25" height="28" rx="3" fill="#d6e8e0"/>
-        <text x="273" y="265" fill="#17212b">24, within 12 weeks of launch</text>
+        <text x="273" y="265" fill="#17212b">24, within three months of launch</text>
       </g>
     </svg>
-    <figcaption>Repository scan, June 2026. Counts are code repositories, not teams. One team often owns several repositories.</figcaption>
+    <figcaption>Repository scan, 23 June 2026. Counts are code repositories, not teams. One team often owns several repositories.</figcaption>
   </figure>
 
   <div class="col">
     <h2>What changed</h2>
     <ul class="result-list">
       <li><b>80+ product teams</b>Adopted the system across 13 ministries, without a mandate.</li>
-      <li><b>1M+ package downloads</b>Web component downloads grew every year, including the year of the major version update.</li>
-      <li><b>24% of eligible projects</b>Moved to the new version within three months, against a 60% target. Tracking by code stack showed which teams needed more help.</li>
+      <li><b>57% of framework repositories</b>152 of 266 code repositories that use a front-end framework already used our components.</li>
+      <li><b>380,000+ downloads</b>Of the web component library. Usage went up after the major version, not down: 2026 downloads passed the full 2025 total by mid-August.</li>
+      <li><b>24 projects</b>Moved to the updated system within three months of launch, tracked by framework so we could see which stack was lagging.</li>
     </ul>
+    <p>I also designed a handover program (understand, try, run) so the wider UX team could take over daily operations without depending on the core team.</p>
+
+    <h2>What I learned</h2>
+    <p>Early adopters showed us that page-by-page migration wasn't possible because of how tokens and styles were structured. Teams had to move whole applications. We changed the migration guidance and support plan before launch, not after.</p>
   </div>
 
   <nav class="next-case" aria-label="Next case study">
     <p class="quiet">Next</p>
-    <p><a href="theming.html">Theming without forking</a></p>
+    <p><a href="ai-readable.html">A design system people and AI agents can read</a></p>
   </nav>
 </main>
 

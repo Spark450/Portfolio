@@ -28,7 +28,7 @@
   </header>
 
   <dl class="facts">
-    <div><dt>Role</dt><dd>Product owner: strategy, architecture decisions, content for agents and documentation</dd></div>
+    <div><dt>Role</dt><dd>Product owner: strategy, architecture decisions and documentation</dd></div>
     <div><dt>Built by</dt><dd>A developer on the team built the MCP server. I didn't write its code.</dd></div>
     <div><dt>Public</dt><dd><a href="https://www.npmjs.com/package/@abgov/design-tokens">Token package</a> and MCP server on npm</dd></div>
   </dl>
@@ -59,7 +59,7 @@
     <h2>Two layers for agents</h2>
     <ul class="points">
       <li><b>A live server (MCP).</b> It gives AI tools two simple actions: search the design system, and get one item in full. Two actions keep it simple for an agent to use, and it always reflects the current docs. The server is now public on npm, with about 1,000 downloads in its first two months.</li>
-      <li><b>Skill files.</b> Written guidance an agent loads before it works: how to use the system, how to write content in our voice, and how the system has changed between versions. I wrote the content and the version-history skills.</li>
+      <li><b>Skill files.</b> Written guidance an agent loads before it works: how to use the system, how to write content in our voice, and how the system has changed between versions. The team wrote them.</li>
     </ul>
     <p>I drew the line between the two on purpose. The server is always current. Skills are a snapshot that works where the server can't reach. Only the server tells us what people actually ask, so it's also our best signal for how AI tools use the system.</p>
   </div>
@@ -120,7 +120,7 @@
   </figure>
 
   <div class="col">
-    <p>An excerpt of the content skill I wrote, from the <a href="https://github.com/GovAlta/ui-components/blob/dev/.claude/skills/write-design-system-content/SKILL.md">public repository</a>. It turns the system's writing standards into rules an agent follows:</p>
+    <p>An excerpt of the team's content skill, from the <a href="https://github.com/GovAlta/ui-components/blob/dev/.claude/skills/write-design-system-content/SKILL.md">public repository</a>. It turns the system's writing standards into rules an agent follows:</p>
   </div>
 
   <figure class="wide">

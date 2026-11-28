@@ -26,7 +26,7 @@ Never include real names, case details, SINs or internal screenshots that aren't
 
 - Plain language, sentence case, Canadian spelling.
 - Every number must match the resume and the evidence Mark has supplied. Don't round up or invent metrics.
-- A developer on the design system team built the MCP server. Mark set its direction and architecture, and wrote the content and version-history skill files. Never say Mark built the server. The coded prototype method is where Mark's own hands-on work starts.
+- A developer on the design system team built the MCP server. Mark set its direction and architecture. The team wrote the design system's skill files, including write-design-system-content. Never say Mark built the server or wrote those skills. The coded prototype method is where Mark's own hands-on work starts.
 - WCAG 2.2 AA applies to the design system itself, not to the products that use it.
 - No em dashes, no all-caps labels, no arrows after links.
 

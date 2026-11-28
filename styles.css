@@ -315,3 +315,21 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .release-chart .r { animation: none; }
 }
+
+/* Diagrams, code excerpts and screenshots in case studies */
+.diagram-wrap { overflow-x: auto; }
+.diagram { display: block; width: 100%; min-width: 600px; height: auto; }
+pre.code {
+  margin: 0;
+  padding: var(--s3);
+  background: var(--mist);
+  border-left: 3px solid var(--spruce);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink);
+  tab-size: 2;
+}
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }

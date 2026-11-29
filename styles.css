@@ -108,6 +108,29 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 .lead { font-size: var(--step-1); line-height: 1.45; color: var(--ink); }
 .quiet { color: var(--slate); }
 
+/* Featured principle: one idea pulled out of the text */
+.principle {
+  background: var(--mist);
+  border-left: 4px solid var(--spruce);
+  padding: var(--s3) var(--s4);
+}
+.principle p { margin: 0; }
+.principle .q { font-size: var(--step-2); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+.principle .q + p { margin-top: var(--s2); color: var(--slate); }
+
+/* Attached to the bottom of a facts panel */
+.facts:has(+ .principle) { border-radius: 0; }
+.facts + .principle {
+  max-width: var(--wide);
+  margin: 0 auto;
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: var(--s3);
+}
+.facts + .principle > * { max-width: var(--measure); }
+.facts + .principle .q { font-size: var(--step-1); }
+
 /* Home hero: headline and lead, then the release timeline */
 .hero {
   max-width: var(--wide);
@@ -217,7 +240,8 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
   max-width: var(--wide);
   margin: var(--s5) auto 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  /* Four across, or two by two: never three and an orphan */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--mist);
   border-top: 3px solid var(--spruce);
   border-radius: 0 0 var(--radius) var(--radius);
@@ -308,6 +332,10 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .site-foot a { color: #fff; }
 .site-foot a:focus-visible { outline-color: #fff; }
 
+@media (max-width: 860px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 760px) {
   body { font-size: 1.0625rem; }
   .hero { grid-template-columns: 1fr; gap: var(--s3); margin-top: var(--s4); }
@@ -316,6 +344,7 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   .release-chart .r { width: 3px; margin-left: -1.5px; }
   .release-chart .major { width: 4px; margin-left: -2px; }
   .work li { grid-template-columns: 1fr; padding: var(--s3); }
+  .principle { padding: var(--s3); }
   .work-band { padding-top: var(--s5); }
   .work .proof { grid-column: 1; grid-row: auto; margin-top: var(--s2); }
   .op { display: none; }

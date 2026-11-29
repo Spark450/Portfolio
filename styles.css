@@ -16,6 +16,9 @@
   --spruce-dark: #175a46;
   --spruce-deep: #0f3d30;
   --spruce-soft: #d6e8e0;
+  /* Interactive: links, focus and hover. Green stays for brand, decoration and data */
+  --link: #5b3f9a;
+  --link-hover: #47307a;
 
   /* Type: 1.25 modular scale from an 18px base */
   --step--1: 0.9rem;
@@ -54,9 +57,9 @@ body {
   line-height: 1.6;
 }
 
-a { color: var(--spruce); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--spruce); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: var(--gutter); top: 0.75rem; background: var(--paper); padding: var(--s1) 0.75rem; z-index: 10; }
@@ -90,7 +93,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .site-head nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem var(--s3); font-size: 1rem; }
 .site-head nav a { color: var(--slate); text-decoration: none; padding-bottom: 0.2rem; border-bottom: 2px solid transparent; }
-.site-head nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+.site-head nav a:hover { color: var(--link); border-bottom-color: var(--link); }
 .site-head nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--spruce); }
 
 main { padding: 0 var(--gutter) var(--s7); }
@@ -231,10 +234,10 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 .work li + li { margin-top: var(--s2); }
 /* The whole card is the link: the title link stretches over the card */
 .work h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
-.work li:hover { border-color: var(--spruce); box-shadow: 0 0 0 1px var(--spruce); }
-.work li:hover h3 a { color: var(--spruce); text-decoration: underline; text-decoration-thickness: 2px; }
+.work li:hover { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+.work li:hover h3 a { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 .work h3 a:focus-visible { outline: none; }
-.work li:has(a:focus-visible) { outline: 3px solid var(--spruce); outline-offset: 3px; }
+.work li:has(a:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
 .work li > * { grid-column: 1; }
 .work h3 { margin: 0 0 var(--s1); font-size: var(--step-2); letter-spacing: -0.015em; }
 .work h3 a { color: var(--ink); text-decoration: none; }
@@ -350,10 +353,10 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--ink);
-  text-decoration-color: var(--spruce);
+  text-decoration-color: var(--link);
   text-decoration-thickness: 2px;
 }
-.next-case a:hover { color: var(--spruce); text-decoration-thickness: 3px; }
+.next-case a:hover { color: var(--link); text-decoration-thickness: 3px; }
 
 /* Footer band */
 .site-foot {

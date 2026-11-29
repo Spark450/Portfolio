@@ -27,7 +27,13 @@
     <h1 id="hero-title">I build design systems that teams choose to use.</h1>
     <p class="lead">For five years I led the Government of Alberta Design System. More than 80 product teams across 13 ministries chose to adopt it.</p>
     <figure class="releases">
-      <div class="release-chart" role="img" aria-label="Timeline of 67 production releases of the web component library, from version 1 in November 2022 to June 2026, including version 2 in April 2026.">
+      <div class="release-plot">
+      <div class="release-lanes" aria-hidden="true">
+        <span class="lane-major">Major (2)</span>
+        <span class="lane-minor">Features (43)</span>
+        <span class="lane-patch">Fixes (22)</span>
+      </div>
+      <div class="release-chart" role="img" aria-label="Timeline of 67 production releases of the web component library, from version 1 in November 2022 to June 2026: 2 major versions, 43 feature releases and 22 fixes. Version 2 came out in April 2026.">
         <span class="r major" style="--x:0.44%;--i:0" title="1.0.0, 2022-11-07"></span>
         <span class="r minor" style="--x:1.10%;--i:1" title="1.1.0, 2022-11-16"></span>
         <span class="r minor" style="--x:2.49%;--i:2" title="1.2.0, 2022-12-05"></span>
@@ -95,8 +101,6 @@
         <span class="r patch" style="--x:95.61%;--i:64" title="2.2.1, 2026-06-01"></span>
         <span class="r patch" style="--x:96.42%;--i:65" title="2.2.2, 2026-06-12"></span>
         <span class="r minor" style="--x:97.44%;--i:66" title="2.3.0, 2026-06-26"></span>
-        <span class="mark" style="--x:0.44%" aria-hidden="true">Version 1, November 2022</span>
-        <span class="mark end" style="--x:91.15%" aria-hidden="true">Version 2, April 2026</span>
       </div>
       <div class="release-years" aria-hidden="true">
         <span style="--x:4.46%">2023</span>
@@ -104,7 +108,8 @@
         <span style="--x:57.89%">2025</span>
         <span style="--x:84.58%">2026</span>
       </div>
-      <figcaption class="hero-caption">Every production release of the web component library, November 2022 to June 2026: 67 in all, about one every 20 days. Short marks are fixes, taller marks add features, and the tallest are major versions.</figcaption>
+      </div>
+      <figcaption class="hero-caption">Every production release of the web component library, November 2022 to June 2026: 67 in all, about one every 20 days.</figcaption>
     </figure>
   </section>
 
@@ -112,37 +117,40 @@
     <h2 id="pov-title" style="margin-top:0">Make the system the obvious choice</h2>
     <p>Teams in Alberta could adopt any mature open-source component library or build their own. So we had to earn adoption through product quality, documentation and the support around it. The goal was a system so useful that building from scratch stopped being a reasonable choice.</p>
     <p>The system today has 51 coded components, 75 documented examples and 4 npm packages (web components, React, Angular and design tokens). The web component library has over 380,000 downloads. It's public at <a href="https://design.alberta.ca">design.alberta.ca</a>.</p>
-    <p>I've spent twelve years between design and delivery: UX designer, UX design lead, then product owner of the design system. Since August 2026 I've been a hands-on designer again, building coded prototypes on that system with AI tools. I'm based in Vancouver.</p>
+    <p>I've spent twelve years between design and delivery: UX designer, UX design lead, then product owner of the design system. Since August 2026 I've been a hands-on designer again, building coded prototypes on that system with AI tools.</p>
   </section>
 
-  <section class="col" aria-labelledby="work-title">
+  <section class="work-band" aria-labelledby="work-title">
+   <div class="col">
     <h2 id="work-title">Selected work</h2>
     <ul class="work">
       <li>
         <h3><a href="operating-model.html">Running a system 80+ teams chose</a></h3>
         <p>The operating model behind the Alberta Design System: how we decided what to build, let teams contribute, moved them through a major version and measured adoption.</p>
-        <p class="proof">67 production releases, an early adopter program, four migration paths on one timeline, and a scanner that replaced estimates with real adoption data.</p>
+        <p class="proof">67 production releases, an early adopter program, four migration paths on one timeline and a scanner that replaced estimates with real adoption data.</p>
       </li>
       <li>
         <h3><a href="ai-readable.html">A design system people and AI agents can read</a></h3>
         <p>Design tokens as data, and docs an AI agent can query, so AI tools use the system the way our best practitioners do.</p>
-        <p class="proof">One source of content for the docs site, an MCP server, skill files and Markdown files.</p>
+        <p class="proof">The team's MCP server is public on npm, with about 1,000 downloads in its first two months.</p>
       </li>
       <li>
         <h3><a href="theming.html">Theming without forking</a></h3>
         <p>Component-level design tokens that let the Privacy Portal carry its own look, approved by the Minister, and still receive every fix from the core system.</p>
-        <p class="proof">Shipped before a fixed deadline, with no fork. The same approach now drives an experimental dark theme.</p>
+        <p class="proof">Shipped before a fixed deadline. This approach paved the way for an experimental dark theme.</p>
       </li>
       <li>
         <h3><a href="ai-prototyping.html">Building on the system with AI tools</a></h3>
-        <p>My current hands-on work: a template for designing working, coded prototypes with the design system and AI tools.</p>
-        <p class="proof">Seven designers chose to adopt it. One shared prototype covers seven services.</p>
+        <p>My current hands-on work: a template for designing coded prototypes with the design system and AI tools.</p>
+        <p class="proof">Seven designers work in one shared prototype that covers seven services.</p>
       </li>
       <li>
         <h3><a href="leading.html">How I lead</a></h3>
-        <p>Leading the design system team, standing up a UX design practice, hiring, and handing work on so it doesn't depend on me.</p>
+        <p>Leading the design system team, giving the team a real say, standing up a UX design practice and hiring.</p>
+        <p class="proof">A player-coach: hands-on in the same repository as the developers, while giving the people I lead real agency over their work.</p>
       </li>
     </ul>
+   </div>
   </section>
 </main>
 

@@ -173,6 +173,13 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 
 /* Home: point of view and work list */
 .pov { margin-top: var(--s7); }
+.work-band {
+  background: var(--mist);
+  border-top: 1px solid var(--rule);
+  margin: var(--s7) calc(-1 * var(--gutter)) calc(-1 * var(--s7));
+  padding: var(--s6) var(--gutter) var(--s7);
+}
+.work-band h2 { margin-top: 0; font-size: var(--step-3); }
 .work { list-style: none; margin: var(--s3) 0 0; padding: 0; }
 .col > .work { max-width: none; }
 .work li {
@@ -181,10 +188,12 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
   grid-template-rows: auto 1fr;
   align-items: start;
   column-gap: var(--s5);
-  padding: var(--s4) 0;
-  border-top: 1px solid var(--rule);
+  padding: var(--s4);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
-.work li:last-child { border-bottom: 1px solid var(--rule); }
+.work li + li { margin-top: var(--s2); }
 .work li > * { grid-column: 1; }
 .work h3 { margin: 0 0 var(--s1); font-size: var(--step-2); letter-spacing: -0.015em; }
 .work h3 a { color: var(--ink); text-decoration: none; }
@@ -306,7 +315,8 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   .release-chart .mark:not(.end) { top: 1.4rem; }
   .release-chart .r { width: 3px; margin-left: -1.5px; }
   .release-chart .major { width: 4px; margin-left: -2px; }
-  .work li { grid-template-columns: 1fr; }
+  .work li { grid-template-columns: 1fr; padding: var(--s3); }
+  .work-band { padding-top: var(--s5); }
   .work .proof { grid-column: 1; grid-row: auto; margin-top: var(--s2); }
   .op { display: none; }
   .bands { grid-template-columns: repeat(2, 1fr); }

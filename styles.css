@@ -104,9 +104,11 @@ main { padding: 0 var(--gutter) var(--s7); }
 
 h1, h2, h3 { line-height: 1.15; margin: 0; }
 h1 { font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+h2, h3 { text-wrap: balance; }
 h2 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.015em; margin: var(--s6) 0 var(--s2); }
 h3 { font-size: var(--step-1); font-weight: 700; margin: var(--s4) 0 var(--s1); }
 p { margin: 0 0 var(--s2); }
+p, li, figcaption, dd { text-wrap: pretty; }
 ul.points, ol.points { margin: 0 0 var(--s2); padding-left: 1.25rem; }
 ul.points li, ol.points li { margin-bottom: var(--s1); }
 .lead { font-size: var(--step-1); line-height: 1.45; color: var(--ink); }
@@ -188,6 +190,22 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 .release-chart .major { top: var(--lane-major); width: 18px; height: 18px; background: var(--spruce-deep); }
 .release-chart .minor { top: var(--lane-minor); width: 12px; height: 12px; background: var(--spruce); }
 .release-chart .patch { top: var(--lane-patch); width: 10px; height: 10px; background: var(--spruce-mid); }
+/* Name the two major versions beside their circles */
+.release-chart .r[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.25rem);
+  padding: 0.2rem 0.3rem;
+  background: var(--paper);
+  transform: translateY(-50%);
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.release-chart .r.label-left::after { left: auto; right: calc(100% + 0.25rem); }
 .release-years { position: relative; height: 1.75rem; font-size: var(--step--1); color: var(--slate); }
 .release-years span {
   position: absolute;
@@ -387,6 +405,7 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   .release-chart .major { width: 12px; height: 12px; }
   .release-chart .minor { width: 8px; height: 8px; }
   .release-chart .patch { width: 7px; height: 7px; }
+  .release-chart .r { box-shadow: 0 0 0 1px var(--paper); }
   .work li { grid-template-columns: 1fr; padding: var(--s3); }
   .principle { padding: var(--s3); }
   .work-band { padding-top: var(--s5); }

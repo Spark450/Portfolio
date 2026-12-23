@@ -359,6 +359,14 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .paths-note { padding: var(--s2); background: var(--mist); border-radius: var(--radius-box); font-size: 0.95rem; line-height: 1.45; }
 .paths-note p { margin: 0; }
 
+/* Excerpt with a comparison table, stacked by row on phones */
+.excerpt { padding: var(--s3); background: var(--mist); border-radius: var(--radius-box); }
+.excerpt p { max-width: var(--measure); }
+.compare { margin: 0; }
+.compare thead th:first-child { width: 9rem; }
+.compare tbody th { border-bottom: 1px solid var(--rule); }
+.compare tbody tr:last-child > * { border-bottom: 0; padding-bottom: 0; }
+
 /* Backlog scoring figure */
 .score { border: 1px solid var(--rule); border-radius: var(--radius-box); padding: var(--s3); }
 .score-terms { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--s1); }
@@ -442,12 +450,17 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   .bands { grid-template-columns: repeat(2, 1fr); }
   .bands li { flex-direction: column; gap: 0; }
   .adoption li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
-  .paths thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .paths thead, .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .paths tr { grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin-bottom: var(--s4); }
   .paths th { padding: 0; font-size: 1.125rem; }
   .paths td { font-size: 1rem; }
   /* The column heading, repeated in each box; the empty alt text stops it being read twice */
   .paths td::before { display: block; font-size: var(--step--1); color: var(--slate); content: attr(data-phase); content: attr(data-phase) / ""; }
+  .compare, .compare tbody, .compare tr, .compare tbody th, .compare td { display: block; }
+  .compare tbody tr > th, .compare tbody tr:last-child > th, .compare tbody tr > td, .compare tbody tr:last-child > td { border: 0; padding: 0 0 var(--s1); }
+  .compare tbody tr > td:last-child, .compare tbody tr:last-child > td:last-child { padding-bottom: 0; }
+  .compare tr + tr { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); }
+  .compare td::before { display: block; font-size: var(--step--1); color: var(--slate); content: attr(data-label); content: attr(data-label) / ""; }
 }
 
 @media (prefers-reduced-motion: reduce) {

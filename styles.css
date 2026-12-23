@@ -15,6 +15,7 @@
   --spruce-mid: #4f927a;
   --spruce-dark: #175a46;
   --spruce-deep: #0f3d30;
+  --spruce-tint: #9cc7b5;
   --spruce-soft: #d6e8e0;
   /* Interactive: links, focus and hover. Green stays for brand, decoration and data */
   --link: #5b3f9a;
@@ -338,7 +339,26 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 }
 .impact-band .result-list b { font-size: var(--step-3); color: var(--spruce-dark); margin-bottom: var(--s1); }
 
-.funnel { width: 100%; height: auto; display: block; }
+/* Adoption chart: bars share one scale, with room kept for the longest bar's value */
+.adoption { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 1rem; }
+.adoption li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; }
+.adoption .track { display: flex; align-items: center; gap: var(--s1); line-height: 1.3; }
+.adoption .bar { flex: none; width: calc((100% - 3rem) * var(--v) / 102); height: 2rem; border-radius: var(--radius); background: var(--spruce-soft); box-shadow: inset 0 0 0 1px var(--spruce-mid); }
+.adoption .moved { font-weight: 700; }
+.adoption .moved .bar { background: var(--spruce); box-shadow: none; }
+
+/* Migration paths: a table laid out as a grid of boxes, stacked by path on phones */
+.paths, .paths thead, .paths tbody { display: block; }
+.paths { margin: 0; font-size: 0.95rem; line-height: 1.4; }
+.paths tr { display: grid; grid-template-columns: 9rem repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+.paths th { border: 0; padding: 0.75rem 0; }
+.paths thead th { padding: 0 0.75rem; }
+.paths thead th:first-child { padding-left: 0; }
+.paths th small { display: block; font-size: var(--step--1); font-weight: 400; color: var(--slate); }
+.paths td { padding: 0.75rem; border: 1px solid var(--rule); border-radius: 6px; }
+.paths td.key { background: var(--spruce-soft); border-color: var(--spruce); box-shadow: inset 0 0 0 1px var(--spruce); }
+.paths-note { padding: var(--s2); background: var(--mist); border-radius: 6px; font-size: 0.95rem; line-height: 1.45; }
+.paths-note p { margin: 0; }
 
 /* Backlog scoring figure */
 .score { border: 1px solid var(--rule); border-radius: 6px; padding: var(--s3); }
@@ -351,7 +371,7 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .bands { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s1); }
 .bands li { padding: 0.6rem 0.75rem; border-radius: var(--radius); display: flex; justify-content: space-between; gap: var(--s1); flex-wrap: wrap; font-size: 1rem; }
 .b-urgent { background: var(--spruce); color: #fff; }
-.b-high { background: #4f927a; color: #fff; }
+.b-high { background: var(--spruce-tint); }
 .b-medium { background: var(--spruce-soft); }
 .b-low { background: var(--mist); }
 
@@ -412,6 +432,14 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
   .work .proof { grid-column: 1; grid-row: auto; margin-top: var(--s2); }
   .op { display: none; }
   .bands { grid-template-columns: repeat(2, 1fr); }
+  .bands li { flex-direction: column; gap: 0; }
+  .adoption li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .paths thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .paths tr { grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin-bottom: var(--s4); }
+  .paths th { padding: 0; font-size: 1.125rem; }
+  .paths td { font-size: 1rem; }
+  /* The column heading, repeated in each box; the empty alt text stops it being read twice */
+  .paths td::before { display: block; font-size: var(--step--1); color: var(--slate); content: attr(data-phase); content: attr(data-phase) / ""; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -420,8 +448,12 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 }
 
 /* Diagrams, code excerpts and screenshots in case studies */
-.diagram-wrap { overflow-x: auto; }
-.diagram { display: block; width: 100%; min-width: 600px; height: auto; }
+.diagram { display: block; width: 100%; height: auto; }
+.diagram-narrow { display: none; max-width: 26rem; }
+@media (max-width: 760px) {
+  .diagram-wide { display: none; }
+  .diagram-narrow { display: block; }
+}
 pre.code {
   margin: 0;
   padding: var(--s3);

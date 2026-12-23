@@ -9,7 +9,7 @@ Mark Elamatha's design portfolio. A plain static site served by GitHub Pages fro
 - `leading.html`: how I lead
 - `styles.css`: all styles and design tokens (colours, type, spacing) at the top in `:root`
 - `fonts/`: Atkinson Hyperlegible Next, self-hosted (licence in `fonts/OFL.txt`)
-- `images/`: screenshots for the case studies. Diagrams are inline SVG in the page itself.
+- `images/`: screenshots for the case studies. Figures are built in the page itself, in HTML where the text needs to stay readable on phones (scoring rubric, migration paths, adoption chart) and inline SVG otherwise. The diagram in `ai-readable.html` has a wide and a narrow SVG, so change both.
 
 ## Adding an image
 

@@ -4,7 +4,7 @@ Mark Elamatha's design portfolio. A plain static site served by GitHub Pages fro
 
 ## Files
 
-- `index.html`: home page (hero, point of view, list of work)
+- `index.html`: home page (hero with release timeline and key numbers, list of work, point of view)
 - `operating-model.html`, `ai-readable.html`, `theming.html`, `ai-prototyping.html`: case studies
 - `leading.html`: how I lead
 - `styles.css`: all styles and design tokens (colours, type, spacing) at the top in `:root`

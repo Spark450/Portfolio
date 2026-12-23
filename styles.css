@@ -138,18 +138,12 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 .facts + .principle > * { max-width: var(--measure); }
 .facts + .principle .q { font-size: var(--step-1); }
 
-/* Home hero: headline and lead, then the release timeline */
-.hero {
-  max-width: var(--wide);
-  margin: var(--s5) auto 0;
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: var(--s4) var(--s5);
-  align-items: end;
-}
+/* Home hero: headline, lead, release timeline, then the system in numbers */
+.hero { max-width: var(--wide); margin: var(--s5) auto 0; }
 .hero h1 { font-size: var(--step-5); }
-.hero .lead { margin: 0; }
-.hero figure { grid-column: 1 / -1; margin: var(--s2) 0 0; }
+.hero .lead { max-width: var(--measure); margin: var(--s3) 0 0; }
+.hero figure { margin: var(--s5) 0 0; }
+.hero .facts dd { font-size: var(--step-2); line-height: 1.2; letter-spacing: -0.015em; }
 /* Release timeline: one circle per production release, one lane per release type.
    Lane labels sit in their own column, like a y axis. */
 .release-plot {
@@ -226,13 +220,13 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
 .hero-caption { font-size: var(--step--1); color: var(--slate); margin-top: var(--s1); margin-left: var(--lane-col, 0); }
 @keyframes release-in { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
 
-/* Home: point of view and work list */
-.pov { margin-top: var(--s7); }
+/* Home: work list, then point of view */
+.pov h2 { margin-top: var(--s6); }
 .work-band {
   background: var(--mist);
   border-top: 1px solid var(--rule);
-  margin: var(--s7) calc(-1 * var(--gutter)) calc(-1 * var(--s7));
-  padding: var(--s6) var(--gutter) var(--s7);
+  margin: var(--s6) calc(-1 * var(--gutter)) 0;
+  padding: var(--s6) var(--gutter);
 }
 .work-band h2 { margin-top: 0; font-size: var(--step-3); }
 .work { list-style: none; margin: var(--s3) 0 0; padding: 0; }
@@ -270,6 +264,8 @@ ul.points li, ol.points li { margin-bottom: var(--s1); }
   padding-left: var(--s3);
   border-left: 3px solid var(--spruce);
 }
+/* The evidence leads, the detail follows */
+.work .proof b { display: block; margin-bottom: 0.25rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
 
 /* Case study header and spec panel */
 .case-head { max-width: var(--wide); margin: var(--s5) auto 0; }
@@ -416,7 +412,12 @@ th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 
 @media (max-width: 760px) {
   body { font-size: 1.0625rem; }
-  .hero { grid-template-columns: 1fr; gap: var(--s3); margin-top: var(--s4); }
+  .hero { margin-top: var(--s4); }
+  /* Sized so the headline sets in three even lines */
+  .hero h1 { font-size: clamp(1.9rem, 9.6vw, 3.4rem); text-wrap: wrap; }
+  .hero figure, .hero .facts { margin-top: var(--s4); }
+  .hero .facts > div { padding: var(--s2); }
+  .hero .facts dd { font-size: clamp(1.3rem, 6.5vw, 1.75rem); }
   .release-plot { --lane-major: 1rem; --lane-minor: 2.75rem; --lane-patch: 4.4rem; }
   .release-chart { height: 5.75rem; }
   .releases { --lane-col: 5.6rem; }
